@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+    <style>
+        *{
+            background-color: black;
+        }
+        .btn{
+            height:100px ;
+            width: 100px ;
+            font-size: 15px;
+            border-radius: 20px;
+            border-color: blue;
+            border-width: 20px;
+            background-color: black ;
+            color: antiquewhite;
+            
+           
+        }
+         .btn1{
+            height:100px ;
+            width: 100px ;
+            font-size: 15px;
+            border-radius: 20px;
+            border-color:  greenyellow;
+            background-color: black ;
+            color: antiquewhite;
+            border-width: 20px;
+        }
+         .btn2{
+            height:100px ;
+            width: 100px ;
+            font-size: 15px;
+            border-radius: 20px;
+            border-color:brown;
+            background-color: black ;
+            color: antiquewhite;
+            border-width: 20px;
+        }
+        .gme{
+            display: flex;
+            gap:20px ;
+            justify-content: center;
+            color: aliceblue;
+            margin-top: 150px;
+        }
+        .k{
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+    .N{
+            display: flex;
+            justify-content: center;
+            color: azure;
+            margin-top: 50px;
+    }
+    </style>
+</head>
+<body>
+    <div class="N">
+        <h1>Result:</h1>
+        <h1 id="rs">&nbsp;0</h1>
+    </div>
+    <div class="gme">
+        <div>
+        <h1 style="text-align: center;">User Score</h1>
+        <h1 id="us" style ="text-align: center;">0</h1>
+        </div>
+        <div>
+        <h1 style="text-align: center;">Computer Score</h1>
+        <h1 id="cs" style ="text-align: center;">0</h1>
+        </div>
+    </div>
+    <div class="k">
+        <button class="btn" onclick="Rock()">✊Rock</button>
+        <button class="btn1" onclick="Paper()">✋Paper</button>
+        <button class="btn2" onclick="Scissors()">✌️Scissors</button>
+    </div>
+    <script>
+        const sc_score=document.getElementById("cs")
+        const us_score=document.getElementById("us")
+        const rs_score=document.getElementById("rs")
+        let userscore=0;
+        let computerscore=0;
+        function Rock(){
+        const num=(Math.round(Math.random()*100))
+        console.log(num)
+        let computer=" ";
+        if(num>=0 && num<=33){
+            computer=" ✊Rock"
+        }
+        else if(num>=34 && num<=66){
+            computer="✋Paper"
+        }
+          else{
+            computer="✌️Scissors"
+        }
+        console.log(computer)
+
+        let result=" ";
+        if(computer==="✊Rock"){
+            result="Tie"
+        }
+          else if(computer==="✋Paper"){
+            result="Computer Wins"
+            
+            computerscore++
+            sc_score.innerHTML=computerscore
+            console.log(`computer score : ${computerscore}`)
+        }
+        else{
+            result="User Wins"
+             
+            userscore++
+            us_score.innerHTML=userscore
+            console.log(`User score : ${userscore}`)
+        }
+        alert(`user selected "Rock" Computer selected "${computer}" Result="${result}"`)
+         const count=10;
+        if(computerscore==10){
+        result="Computer Wins"
+        rs_score.innerHTML=result
+         userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    else if(userscore==10){
+        result="User Wins"
+        rs_score.innerHTML=result
+         userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    }
+     function Paper(){
+        const num=(Math.round(Math.random()*100))
+        console.log(num)
+        let computer=" ";
+        if(num>=0 && num<=33){
+            computer="✊Rock"
+        }
+        else if(num>=34 && num<=66){
+            computer="✋Paper"
+        }
+          else{
+            computer="✌️Scissors"
+        }
+        console.log(computer)
+
+        let result=" ";
+
+        if(computer==="✊Rock"){
+            result="User wins"
+            
+             userscore++
+             us_score.innerHTML=userscore
+             console.log(`User score : ${userscore}`)
+        }
+          else if(computer==="✋Paper"){
+            result=" Tie"
+        }
+        else{
+            result="Computer Wins"
+             
+            computerscore++
+            sc_score.innerHTML=computerscore
+            console.log(`computer score : ${computerscore}`)
+        }
+        alert(`user selected "Paper" Computer selected "${computer}" Result="${result}"`)
+         const count=10;
+        if(computerscore==10){
+        result="Computer Wins"
+        rs_score.innerHTML=result
+         userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    else if(userscore==10){
+        result="User Wins"
+        rs_score.innerHTML=result
+         userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    }
+
+     function Scissors(){
+        const num=(Math.round(Math.random()*100))
+        console.log(num)
+        let computer=" ";
+        if(num>=0 && num<=33){
+            computer="✊Rock"
+        }
+        else if(num>=34 && num<=66){
+            computer="✋Paper"
+        }
+          else{
+            computer="✌️Scissors"
+        }
+        console.log(computer)
+        
+        let result=" ";
+        if(computer==="✊Rock"){
+            result="Computer Wins"
+            
+            computerscore++
+            sc_score.innerHTML=computerscore
+            console.log(`computer score : ${computerscore}`)
+        }
+          else if(computer==="✋Paper"){
+            result="User Wins"
+             
+             userscore++
+             us_score.innerHTML=userscore
+             console.log(`User score : ${userscore}`)
+        }
+        else{
+            result="Tie"
+        }
+        alert(`user selected "Scissors" Computer selected "${computer}" Result="${result}"`)
+        const count=10;
+        if(computerscore==10){
+        result="Computer Wins"
+        rs_score.innerHTML=result
+        userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    else if(userscore==10){
+        result="User Wins"
+        rs_score.innerHTML=result
+         userscore=0;
+        computerscore=0;
+        us_score.innerHTML=userscore
+        sc_score.innerHTML=computerscore
+    }
+    }
+    </script>
+</body>
+</html>
